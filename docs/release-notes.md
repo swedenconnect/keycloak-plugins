@@ -12,6 +12,8 @@
 
 - DmyDs and DmyDsPsw themes with Digitaliseringsmyndighetens logo and colours
   ([#66](https://github.com/swedenconnect/keycloak-plugins/issues/66))
+- Updated the Maven build plugins
+  ([#68](https://github.com/swedenconnect/keycloak-plugins/issues/68))
 
 ### Version 0.7.2
 
