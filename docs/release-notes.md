@@ -6,7 +6,7 @@
 
 ---
 
-### Version 0.7.3
+### Version 0.7.6
 
 **Date:** _not yet released_
 
