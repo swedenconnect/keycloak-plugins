@@ -6,11 +6,12 @@
 
 ---
 
-### Version 0.7.3
+### Version 0.7.6
 
 **Date:** _not yet released_
 
-- 
+- DmyDs and DmyDsPsw themes with Digitaliseringsmyndighetens logo and colours
+  ([#66](https://github.com/swedenconnect/keycloak-plugins/issues/66))
 
 ### Version 0.7.2
 
