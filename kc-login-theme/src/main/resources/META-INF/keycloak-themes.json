@@ -11,6 +11,18 @@
       "types": [
         "login"
       ]
+    },
+    {
+      "name": "DmyDs",
+      "types": [
+        "login"
+      ]
+    },
+    {
+      "name": "DmyDsPsw",
+      "types": [
+        "login"
+      ]
     }
   ]
 }

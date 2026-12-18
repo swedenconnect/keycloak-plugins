@@ -1,0 +1,332 @@
+/*
+ * Digitaliseringsmyndigheten login theme, with a password form behind a toggle.
+ *
+ * Colours are the light-mode values of Digitaliseringsmyndighetens design system ("Färger för webb
+ * för tjänster, webbplatser och system", version 1.1). The typeface is the Arial/Helvetica stack
+ * that the agency's own branding banner uses; no webfont is shipped. The header logo is the
+ * agency's stacked wordmark in Blå 800. The password-toggle card and the filled submit button are
+ * the same pattern as DiggDSPsw's digg-ds-psw.css, re-styled to this card look. Loaded after the
+ * keycloak.v2 stylesheet, and overrides it.
+ */
+
+/* ------------------------------------------------------------------ *
+ * Design tokens
+ *
+ * The named colours of the design system, and the roles this theme gives them. Only light-mode
+ * colours are used; the design system's dark-mode values are not, since darkMode is off.
+ * ------------------------------------------------------------------ */
+
+:root {
+  /* Blå 800 "Mörkblå" — the logo colour, and the focus outline. */
+  --dmy-blue-800: #051b56;
+  /* Blå 700 "Dekorblå" — the hover state of the action colour. */
+  --dmy-blue-700: #143792;
+  /* Blå 500 "Klarblå" — the action colour: buttons and links in light mode. */
+  --dmy-blue-500: #3261e5;
+  /* Grå 900 — text. */
+  --dmy-grey-900: #141414;
+  /* Grå 100 — borders and lines. */
+  --dmy-grey-100: #e8e8e8;
+  /* Sand 100 — page background in light mode. */
+  --dmy-sand-100: #f6f4f0;
+  /* Röd 700 — error text and the error alert in light mode. */
+  --dmy-red-700: #9d2925;
+
+  --ds-text: var(--dmy-grey-900);
+  --ds-outline: var(--dmy-blue-800);
+
+  --ds-accent: var(--dmy-blue-500);
+  --ds-accent-hover: var(--dmy-blue-700);
+
+  --ds-bg: #ffffff;
+  --ds-bg-frame: var(--dmy-sand-100);
+  --ds-border: var(--dmy-grey-100);
+
+  --ds-font-family: Arial, Helvetica, sans-serif;
+  --ds-border-width: 2px;
+  --ds-logo-height: 48px;
+
+  /* Repoint the PatternFly and keycloak.v2 variables at the values above, so that everything the
+     theme does not restyle by name (inputs, links, alerts) follows along.
+     --keycloak-card-top-color paints keycloak.v2's own accent bar above the login card — set to
+     transparent so that bar does not appear above this theme's card. */
+  --keycloak-bg-logo-url: none;
+  --keycloak-card-top-color: transparent;
+
+  --pf-v5-global--FontFamily--text: var(--ds-font-family);
+  --pf-v5-global--FontFamily--heading: var(--ds-font-family);
+  --pf-v5-global--FontFamily--sans-serif: var(--ds-font-family);
+  --pf-v5-global--primary-color--100: var(--ds-accent);
+  --pf-v5-global--primary-color--200: var(--ds-accent-hover);
+  --pf-v5-global--link--Color: var(--ds-accent);
+  --pf-v5-global--link--Color--hover: var(--ds-accent-hover);
+  --pf-v5-global--active-color--100: var(--ds-accent);
+  --pf-v5-global--danger-color--100: var(--dmy-red-700);
+  --pf-v5-global--BorderRadius--sm: 2px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Page: sand frame, white card.
+ * ------------------------------------------------------------------ */
+
+html,
+body,
+body#keycloak-bg {
+  font-family: var(--ds-font-family);
+  color: var(--ds-text);
+}
+
+body#keycloak-bg {
+  background-color: var(--ds-bg-frame);
+  background-image: none;
+}
+
+.pf-v5-c-login {
+  --pf-v5-c-login--BackgroundColor: var(--ds-bg-frame);
+  background-image: none;
+}
+
+.pf-v5-c-login__main {
+  background-color: var(--ds-bg);
+  border: var(--ds-border-width) solid var(--ds-border);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+/* keycloak.v2 lays this out as a flex row (title left, language utilities right). This theme's
+   template.ftl has no utilities there, so stack .ds-card-topbar and the title in a centred column. */
+.pf-v5-c-login__main-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pf-v5-c-title,
+#kc-page-title {
+  color: var(--ds-text);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ *
+ * Card top bar: the language switcher and the DMY logo, inside the card itself, rendered by
+ * this theme's template.ftl on every page.
+ * ------------------------------------------------------------------ */
+
+.ds-card-topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.ds-card-logo {
+  height: var(--ds-logo-height);
+  width: auto;
+}
+
+/* A single link, not a dropdown: template.ftl resolves the one other configured locale and the globe
+   links straight to it. Covered by the shared a:focus-visible rule below, since it is a plain
+   <a>. */
+.ds-lang-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: var(--ds-text);
+  text-decoration: none;
+}
+
+.ds-lang-toggle:hover {
+  background: var(--ds-bg-frame);
+}
+
+.ds-lang-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ------------------------------------------------------------------ *
+ * Focus indicator: the dotted outline is the most recognisable detail of the Sweden Connect design,
+ * kept here for consistency with the other themes in this module.
+ * ------------------------------------------------------------------ */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px dotted var(--ds-outline);
+  outline-offset: 3px;
+  box-shadow: none;
+  z-index: 1;
+}
+
+/* ------------------------------------------------------------------ *
+ * Tabs: "Legitimering" / "Tjänstelegitimation", built with the hidden-radio + <label> technique
+ * (no JavaScript). Only the tab(s) that actually have providers are rendered by login.ftl; if
+ * just one is, it still renders as a single (permanently active) tab for a consistent look.
+ * ------------------------------------------------------------------ */
+
+.ds-tabs {
+  margin-top: 0.625rem;
+}
+
+.ds-tab-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.ds-tab-labels {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0 0 1rem;
+  border-bottom: var(--ds-border-width) solid var(--ds-border);
+}
+
+.ds-tab-label {
+  padding-bottom: 0.625rem;
+  margin-bottom: calc(var(--ds-border-width) * -1);
+  color: var(--ds-text);
+  font-size: 1.25rem;
+  font-weight: 400;
+  opacity: 0.7;
+  cursor: pointer;
+  border-bottom: var(--ds-border-width) solid transparent;
+}
+
+#ds-tab-legitimering:checked ~ .ds-tab-labels label[for="ds-tab-legitimering"],
+#ds-tab-tjanstelegitimation:checked ~ .ds-tab-labels label[for="ds-tab-tjanstelegitimation"] {
+  opacity: 1;
+  font-weight: 700;
+  border-bottom-color: var(--ds-accent);
+}
+
+#ds-tab-legitimering:focus-visible ~ .ds-tab-labels label[for="ds-tab-legitimering"],
+#ds-tab-tjanstelegitimation:focus-visible ~ .ds-tab-labels label[for="ds-tab-tjanstelegitimation"] {
+  outline: 3px dotted var(--ds-outline);
+  outline-offset: 3px;
+}
+
+.ds-tab-panel {
+  display: none;
+}
+
+#ds-tab-legitimering:checked ~ #ds-panel-legitimering,
+#ds-tab-tjanstelegitimation:checked ~ #ds-panel-tjanstelegitimation {
+  display: block;
+}
+
+/* ------------------------------------------------------------------ *
+ * Identity provider list, then the toggle badge (username/password)
+ * ------------------------------------------------------------------ */
+
+.ds-idp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-selection-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1rem;
+  background: var(--ds-accent);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ds-selection-block:hover {
+  background: var(--ds-accent-hover);
+}
+
+.ds-selection-title {
+  color: var(--ds-bg);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ds-toggle-card {
+  margin-top: 0.625rem;
+}
+
+.ds-toggle-card summary {
+  list-style: none;
+}
+
+.ds-toggle-card summary::-webkit-details-marker {
+  display: none;
+}
+
+/* No justify-content override: the title is centred like every other button (.ds-selection-block),
+   with the chevron riding along next to it instead of pinned to the right edge. */
+
+/* Chevron that turns when the badge is open. */
+.ds-toggle-summary::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: 0.75rem;
+  border-right: 2px solid var(--ds-bg);
+  border-bottom: 2px solid var(--ds-bg);
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.ds-toggle-card[open] .ds-toggle-summary::after {
+  transform: rotate(-135deg) translateY(-2px);
+}
+
+.ds-toggle-body {
+  margin-top: 1rem;
+  padding: 0 1.25rem 1.25rem;
+}
+
+.ds-password-section {
+  margin-top: 0.625rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-toggle-summary::after {
+    transition: none;
+  }
+}
+
+.pf-v5-c-button.pf-m-primary {
+  --pf-v5-c-button--m-primary--BackgroundColor: var(--ds-accent);
+  --pf-v5-c-button--m-primary--Color: #fff;
+  --pf-v5-c-button--m-primary--hover--BackgroundColor: var(--ds-accent-hover);
+  --pf-v5-c-button--m-primary--focus--BackgroundColor: var(--ds-accent-hover);
+  --pf-v5-c-button--m-primary--active--BackgroundColor: var(--ds-accent-hover);
+  --pf-v5-c-button--BorderRadius: 4px;
+  font-family: var(--ds-font-family);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.625rem 1rem;
+}
+
+/* ------------------------------------------------------------------ *
+ * Messages
+ * ------------------------------------------------------------------ */
+
+.pf-v5-c-alert.pf-m-danger {
+  --pf-v5-c-alert--m-danger--BorderTopColor: var(--dmy-red-700);
+  --pf-v5-c-alert--m-danger__icon--Color: var(--dmy-red-700);
+  --pf-v5-c-alert--m-danger__title--Color: var(--ds-text);
+}

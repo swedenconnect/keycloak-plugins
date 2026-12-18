@@ -13,7 +13,7 @@
   <packaging>jar</packaging>
 
   <name>Sweden Connect :: Keycloak :: Login Theme</name>
-  <description>Keycloak login themes DiggDs and DiggDSPsw, styled after DIGG's discovery service.</description>
+  <description>Keycloak login themes DiggDs and DiggDSPsw, styled after DIGG's discovery service, and DmyDs and DmyDsPsw in Digitaliseringsmyndighetens colours.</description>
   <url>https://github.com/swedenconnect/keycloak-plugins</url>
 
   <!--
